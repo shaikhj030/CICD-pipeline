@@ -1,0 +1,18 @@
+Connecting with applications typically involves two distinct methods: APIs for automated, program-to-program communication, and CLIs for manual or scripted control from a terminal. 
+1. Connecting via API APIs act as a bridge that allows different software components to exchange data without human interaction.
+Step 1: Locate Documentation – Every API has a "manual" (documentation) that explains its endpoints (specific URLs) and the data formats it accepts, such as JSON or XML. 
+Step 2: Obtain Authentication – Most APIs require an API Key, OAuth token, or JWT to verify your identity before granting access. 
+Step 3: Choose a Request Method – Use standard HTTP verbs to define your action: GET: Retrieve data. POST: Create new data. PUT/PATCH: Update existing records. DELETE: Remove data. 
+Step 4: Test the Connection – Use tools like Postman or command-line utilities like curl to send a test request and check for a 200 OK success code. Microsoft Learn 
+2. Connecting via CLI 
+A Command-Line Interface (CLI) allows you to manage application resources by typing text commands into a terminal.
+Installation – Download the CLI tool provided by the application developer (e.g., Azure CLI or AWS CLI) and add it to your system's PATH.
+Authentication – Run a login command (often app-name login) which may open a browser window to securely authorize your local machine.
+Execution – Use specific command structures (e.g., az group list or git push) to execute tasks instantly.
+Discovery – Almost all CLIs support --help or -h flags to show available commands and syntax right in the terminal.
+
+Comparison for Usage
+Feature 	         API	                                   CLI
+Primary     User	Machines/Programs	                Humans (Developers/Admins)
+Best For	 CI/CD pipelines, complex automation	 Quick one-off tasks, local control
+Interface	  HTTP Requests/Code	                  Terminal Commands
