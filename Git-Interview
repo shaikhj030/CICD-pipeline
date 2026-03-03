@@ -1,0 +1,102 @@
+1.What is differeance between git and github?
+Think of Git as the engine and GitHub as the showroom where you display the car. They work together, but they are very different things. 
+Git: The Local Time Machine
+Git is a Distributed Version Control System (VCS). It is a piece of software you install on your computer to track changes in your files over time. 
+
+What it does: It lets you take "snapshots" of your work (called commits). If you make a mistake later, you can use Git to "roll back" to a previous version.
+Key Feature (Branching): You can create a "branch" to experiment with a new idea without breaking your main project. If it works, you merge it back; if not, you just delete it.
+Where it lives: It runs locally on your machine—you don't even need the internet to use it. 
+
+GitHub: The Cloud-Based Hub
+GitHub is a web-based hosting service for Git repositories. It is owned by Microsoft and acts as a social network for developers. 
+
+What it does: It provides a place to upload (push) your Git projects to the cloud so you can share them, back them up, or collaborate with others.
+Key Feature (Collaboration): It adds tools that Git doesn't have, like Pull Requests (proposing changes to someone else's code), Issue Tracking (reporting bugs), and GitHub Actions (automating tasks).
+Where it lives: It is hosted on the web and requires an internet connection to sync your local work. 
+
+Git is a tool; GitHub is a service. You install the Git software to manage your file history. You create an account on GitHub to store those files online.
+Offline vs. Online. You can use Git in a cabin with no Wi-Fi to track every change you make. To share that code or back it up to GitHub, you must connect to the internet.
+Individual vs. Team. Git is enough for a solo developer tracking their own work. GitHub is essential for teams who need to review each other's code through Pull Requests and track bugs through Issues.
+Open Source vs. Commercial. Git is 100% free and open-source. GitHub has a free tier but charges for advanced enterprise features and private team tools. 
+
+Note: You can use Git without GitHub (using alternatives like GitLab or Bitbucket), but you generally cannot use GitHub without Git. 
+Pro Tip: You can use Git without ever touching GitHub, but you generally need Git to get the most out of GitHub. 
+
+2.Git life cycle 
+
+Here are the essential commands you'll use to move your code through the Git lifecycle, from your first file to a shared project on GitHub.
+1. Starting a Project
+git init: Turns your current folder into a Git repository by creating a hidden .git folder.
+git clone <url>: Downloads an existing project from a remote source like GitHub to your machine.
+
+2. Moving to the Staging Area
+git add <file>: Prepares a specific file for a commit.
+git add .: Stages all changed and new files in the current directory.
+git status: The most useful command; it shows you which files are modified, staged, or untracked.
+
+3. Saving to the Local Repository
+git commit -m "your message": Takes the snapshot of your staged files. Always write a clear, descriptive message!
+git log: Shows your "history book"—a list of all previous commits made in the project.
+
+4. Syncing with a Remote (GitHub)
+git remote add origin <url>: Links your local repository to a specific GitHub URL (usually done once).
+git push -u origin main: Sends your local commits to the online repository.
+git pull: Grabs the latest changes from the cloud and merges them into your local work.
+
+5. Checking the "DNA" of Changes
+git diff: Shows exactly which lines of code you changed but haven't staged yet.
+git show <commit_id>: Lets you peek inside a specific past snapshot to see what happened.
+
+Cheat Sheet: The "Big Three" Workflow
+Most developers live in this loop:
+
+git add . (Stage it)
+git commit -m "Fix login bug" (Save it)
+git push (Share it)
+
+For a deeper dive into more complex workflows, check out the Official Git Documentation.
+
+3.what is difference between git clone and git fork ?
+
+1. Git Fork: The Cloud Copy
+Forking is a feature of platforms like GitHub rather than Git itself. When you "Fork" a repository, GitHub creates an identical copy of that project under your account. 
+
+Why use it? You use this when you want to contribute to an open-source project but don't have permission to write directly to the original code.
+Key Advantage: You can freely make changes to your forked version. When you're ready, you can send a Pull Request to the original owner to ask them to merge your improvements. 
+
+2. Git Clone: The Local Copy
+Cloning is a standard Git command used to download a repository from a server (like GitHub) to your local machine. 
+
+Why use it? You use this to actually work on the code. You cannot "run" or "edit" code effectively while it is just sitting on GitHub; you must clone it to your computer first.
+Key Limitation: If you clone someone else's project directly (without forking), you can't "push" your changes back to their server unless they have added you as a "collaborator". 
+
+The Common Workflow
+In the real world, you usually do both:
+Fork the repository on GitHub to get your own remote copy.
+Clone your fork to your computer so you can write code.
+Push changes from your computer back to your fork on GitHub.
+Pull Request your changes from your fork back to the original project
+
+
+4.What is different between git merge vs git rebase?
+Both Git Merge and Git Rebase serve the same goal: integrating changes from one branch into another. The key difference lies in how they handle the project history. 
+
+1. Git Merge: The "Safe Historian" 
+Merging creates a new merge commit that ties the histories of two branches together. 
+
+How it works: It finds a common ancestor between two branches and combines their changes into one final snapshot.
+Pros: It is non-destructive; it preserves the original history exactly as it happened, showing exactly when branches diverged and re-joined.
+Cons: Frequent merging can "pollute" your history with many "Merge branch..." commits, making it look cluttered (sometimes called "spaghetti history"). 
+
+2. Git Rebase: The "Clean Storyteller"
+Rebasing rewrites history by replaying your commits on top of another branch. 
+
+How it works: It temporarily "lifts" your local commits, updates your branch's starting point to the latest commit of the target branch, and then puts your commits back on top.
+Pros: It creates a perfectly linear history. Your project timeline looks like a straight line, making it much easier to read and debug.
+Cons: It is destructive because it changes commit IDs (hashes). If you rebase a branch that others are already using, it will break their local versions
+The "Golden Rule" of Rebasing
+Never rebase public branches.
+Only use git rebase on your own private local branches to clean up your work before sharing it. For shared branches like main or develop, always use git merge to ensure everyone stays in sync. 
+
+Pro Workflow: Many teams use a "hybrid" approach—they rebase locally to keep their own work tidy, then merge into the main branch once the feature is ready to be shared. 
+
